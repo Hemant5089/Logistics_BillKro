@@ -168,6 +168,48 @@ enum BillingEligibility {
   IGNORE
 }
 
+// A batch records one completely validated carrier weight file.
+enum WeightDisputeBatchStatus {
+  COMPLETED
+}
+
+enum WeightUnit {
+  GRAMS
+  KILOGRAMS
+}
+
+model WeightDisputeBatch {
+  id            String                   @id @default(cuid())
+  fileName      String
+  totalRows     Int
+  eligibleRows  Int
+  status        WeightDisputeBatchStatus @default(COMPLETED)
+  records       WeightDisputeRecord[]
+  createdAt     DateTime                 @default(now())
+
+  @@index([createdAt])
+}
+
+model WeightDisputeRecord {
+  id                       String             @id @default(cuid())
+  batchId                  String
+  batch                    WeightDisputeBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  carrierName              String
+  awb                      String
+  shipmentDate             DateTime           @db.Date
+  deadWeight               Decimal            @db.Decimal(12, 3)
+  volumetricWeight         Decimal            @db.Decimal(12, 3)
+  carrierUpdatedWeight     Decimal            @db.Decimal(12, 3)
+  weightUnit               WeightUnit
+  clientDeclaredWeight     Decimal            @db.Decimal(12, 3)
+  maximumWeight            Decimal            @db.Decimal(12, 3)
+  disputeEligible          Boolean
+
+  // AWB is unique within an upload, while a corrected file can be re-uploaded.
+  @@unique([batchId, carrierName, awb])
+  @@index([shipmentDate, disputeEligible])
+}
+
 // Shipment
 
 model Shipment {

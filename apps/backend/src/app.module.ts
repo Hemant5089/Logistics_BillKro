@@ -20,6 +20,7 @@ import { SellerRateCardsModule } from './modules/seller-rate-cards/seller-rate-c
 import { InvoiceModule } from './modules/invoice/invoice.module';
 import { ReportsModule } from './modules/reports/reports.module';
 import { RateCardsModule } from './modules/rate-cards/rate-cards.module';
+import { WeightDisputesModule } from './modules/weight-disputes/weight-disputes.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { RateCardsModule } from './modules/rate-cards/rate-cards.module';
     InvoiceModule,
     ReportsModule,
     RateCardsModule,
+    WeightDisputesModule,
   ],
 
   controllers: [AppController],
