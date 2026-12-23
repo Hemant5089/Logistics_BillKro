@@ -12,6 +12,7 @@ import {
   FileSpreadsheet,
   Receipt,
   BarChart3,
+  Scale,
 } from "lucide-react";
 
 const menuItems = [
@@ -59,6 +60,11 @@ const menuItems = [
     name: "Reports",
     href: "/dashboard/reports",
     icon: BarChart3,
+  },
+  {
+    name: "Weight Dispute",
+    href: "/dashboard/weight-disputes",
+    icon: Scale,
   },
 ];
 
